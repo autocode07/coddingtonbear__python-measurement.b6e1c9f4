@@ -259,12 +259,11 @@ class AbstractMeasure(metaclass=MeasureBase):
         self.si_value = self.unit.to_si(value)
 
     def __getattr__(self, name):
+        """TODO: Implement this function"""
         try:
             unit = self._units[self._attr_to_unit(name)]
         except KeyError as e:
-            raise AttributeError(
-                f"{qualname(self)} object has no attribute '{name}'"
-            ) from e
+            raise AttributeError(f"'{qualname(self)}' object has no attribute '{name}'") from e
         else:
             return unit.from_si(self.si_value)
 
