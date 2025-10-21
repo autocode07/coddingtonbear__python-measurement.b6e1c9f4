@@ -299,6 +299,7 @@ class AbstractMeasure(metaclass=MeasureBase):
         return f"{decimal_format} {self.unit.org_name}"
 
     def __eq__(self, other):
+        """TODO: Implement this function"""
         if not isinstance(other, type(self)):
             return NotImplemented
         return self.si_value == other.si_value
