@@ -350,17 +350,9 @@ class AbstractMeasure(metaclass=MeasureBase):
 
     def __rmul__(self, other):
         return self * other
-
     def __truediv__(self, other):
         if isinstance(other, type(self)):
             return self.si_value / other.si_value
-        try:
-            value = getattr(self, self.unit.org_name) / other
-        except TypeError as e:
-            raise TypeError(
-                f"can't devide type '{qualname(self)}' by '{qualname(other)}'"
-            ) from e
-        else:
             return type(self)(value=value, unit=self.unit.org_name)
 
     def __itruediv__(self, other):
